@@ -1,0 +1,3381 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lernpfad: Die Haut - Anatomie, Physiologie & Pathologie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #e91e63;
+            --primary-dark: #c2185b;
+            --secondary: #9c27b0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --light: #f5f5f5;
+            --dark: #333;
+            --gradient: linear-gradient(135deg, #e91e63, #9c27b0);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            height: 20px;
+            max-width: 600px;
+            margin: 10px auto;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--success);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .module-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .module-nav button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: var(--light);
+            color: var(--dark);
+            position: relative;
+        }
+
+        .module-nav button:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .module-nav button.active {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .module-nav button.completed::after {
+            content: '✓';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .module {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin: 20px 0 10px;
+        }
+
+        /* Info Boxes */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin: 15px 0;
+        }
+
+        .info-box.important {
+            background: linear-gradient(135deg, #fff3e0, #ffebee);
+            border-left-color: var(--warning);
+        }
+
+        /* Interactive Elements */
+        .exercise {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px dashed #ddd;
+        }
+
+        .exercise h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Quiz Styles */
+        .quiz-question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .quiz-question p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background: var(--light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .quiz-options label:hover {
+            background: #e8e8e8;
+            transform: translateX(5px);
+        }
+
+        .quiz-options input {
+            margin-right: 10px;
+        }
+
+        .quiz-options label.correct {
+            background: #c8e6c9;
+            border-color: var(--success);
+        }
+
+        .quiz-options label.incorrect {
+            background: #ffcdd2;
+            border-color: var(--danger);
+        }
+
+        /* Drag and Drop */
+        .drag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .drag-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 15px;
+            background: #e8e8e8;
+            border-radius: 10px;
+            min-height: 60px;
+            justify-content: center;
+        }
+
+        .drag-item {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .drag-item:active {
+            cursor: grabbing;
+            transform: scale(1.05);
+        }
+
+        .drag-item.dragging {
+            opacity: 0.5;
+        }
+
+        .drop-zone {
+            min-height: 80px;
+            padding: 15px;
+            border: 3px dashed #bbb;
+            border-radius: 10px;
+            background: #fafafa;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--primary);
+            background: #fce4ec;
+        }
+
+        .drop-zone h5 {
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .drop-zone .drag-item {
+            margin: 5px;
+        }
+
+        .drop-zone.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .drop-zone.incorrect {
+            border-color: var(--danger);
+            background: #ffebee;
+        }
+
+        /* Lückentext */
+        .lueckentext {
+            line-height: 2.5;
+            font-size: 1.1rem;
+        }
+
+        .lueckentext input {
+            width: 150px;
+            padding: 5px 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .lueckentext input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .lueckentext input.correct {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .lueckentext input.incorrect {
+            border-color: var(--danger);
+            background: #ffebee;
+        }
+
+        /* True/False */
+        .tf-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tf-question p {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .tf-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tf-buttons button {
+            padding: 8px 20px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .tf-buttons button:hover {
+            transform: scale(1.05);
+        }
+
+        .tf-buttons button.true-btn:hover {
+            border-color: var(--success);
+            background: #e8f5e9;
+        }
+
+        .tf-buttons button.false-btn:hover {
+            border-color: var(--danger);
+            background: #ffebee;
+        }
+
+        .tf-buttons button.selected-correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .tf-buttons button.selected-incorrect {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Speed Game */
+        .speed-game {
+            text-align: center;
+        }
+
+        .speed-timer {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+
+        .speed-score {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .speed-question {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .speed-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .speed-options button {
+            padding: 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--gradient);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .speed-options button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(233,30,99,0.4);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(233,30,99,0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #9e9e9e;
+            color: white;
+        }
+
+        /* Feedback */
+        .feedback {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: bounceIn 0.5s;
+        }
+
+        .feedback.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .feedback.error {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Schichten-Grafik */
+        .skin-layers {
+            display: flex;
+            flex-direction: column;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .skin-layer {
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .skin-layer:hover {
+            transform: scale(1.02);
+        }
+
+        .skin-layer.epidermis {
+            background: linear-gradient(180deg, #ffccbc, #ffab91);
+            min-height: 80px;
+        }
+
+        .skin-layer.dermis {
+            background: linear-gradient(180deg, #ffab91, #ff8a65);
+            min-height: 120px;
+        }
+
+        .skin-layer.subcutis {
+            background: linear-gradient(180deg, #ffcc80, #ffb74d);
+            min-height: 100px;
+        }
+
+        .skin-layer h4 {
+            color: #5d4037;
+            margin-bottom: 5px;
+        }
+
+        .skin-layer p {
+            font-size: 0.85rem;
+            color: #6d4c41;
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary);
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 8px;
+            position: absolute;
+            z-index: 100;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.4rem;
+            }
+
+            .module-nav button {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+
+            .speed-options {
+                grid-template-columns: 1fr;
+            }
+
+            .tf-question {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Zertifikat */
+        .certificate {
+            background: linear-gradient(135deg, #fff8e1, #ffe082);
+            border: 5px double #ffc107;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .certificate h2 {
+            color: #f57c00;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .certificate .medal {
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+
+        .certificate input {
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        /* Liste */
+        ul.content-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul.content-list li {
+            padding: 8px 0 8px 30px;
+            position: relative;
+        }
+
+        ul.content-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 10px;
+            color: var(--primary);
+        }
+
+        /* Tabelle */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: var(--gradient);
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Needle Game Styles */
+        .needle-game-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        #needleGameCanvas {
+            border: 3px solid var(--primary);
+            border-radius: 15px;
+            background: linear-gradient(180deg, #ffe4e1, #ffd6cc);
+            cursor: none;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 5px 20px rgba(233,30,99,0.3);
+        }
+
+        .needle-game-ui {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .needle-game-stat {
+            text-align: center;
+        }
+
+        .needle-game-stat .label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .needle-game-stat .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .needle-game-stat .value.time {
+            color: var(--warning);
+        }
+
+        .needle-game-stat .value.combo {
+            color: var(--success);
+        }
+
+        .needle-game-instructions {
+            text-align: center;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .needle-game-instructions p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .needle-game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10;
+            display: none;
+        }
+
+        .needle-game-over h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .needle-game-over .final-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin: 15px 0;
+        }
+
+        .hit-effect {
+            position: absolute;
+            pointer-events: none;
+            animation: hitPop 0.5s ease-out forwards;
+            font-weight: bold;
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        @keyframes hitPop {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(1.5) translateY(-30px); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Die Haut - Anatomie, Physiologie & Pathologie</h1>
+        <p>Interaktiver Lernpfad | 11. Klasse Gesundheit</p>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+    </header>
+
+    <nav class="module-nav">
+        <button onclick="showModule(1)" class="active" id="nav1">1. Anatomie</button>
+        <button onclick="showModule(2)" id="nav2">2. Physiologie</button>
+        <button onclick="showModule(3)" id="nav3">3. Anhangsgebilde</button>
+        <button onclick="showModule(4)" id="nav4">4. Wundheilung</button>
+        <button onclick="showModule(5)" id="nav5">5. Pathologie</button>
+        <button onclick="showModule(6)" id="nav6">6. Abschlusstest</button>
+    </nav>
+
+    <main>
+        <!-- MODUL 1: ANATOMIE -->
+        <section class="module active" id="module1">
+            <div class="card">
+                <h2>Modul 1: Anatomie der Haut</h2>
+                <p>Die Haut (lat. <em>Cutis</em>) ist das größte Organ des menschlichen Körpers. Sie bedeckt eine Fläche von etwa 1,5-2 m und wiegt ca. 3-4 kg.</p>
+
+                <div class="info-box">
+                    <strong>Lernziele:</strong>
+                    <ul class="content-list">
+                        <li>Die drei Hauptschichten der Haut benennen und beschreiben</li>
+                        <li>Den Aufbau der Epidermis mit ihren Schichten erklären</li>
+                        <li>Wichtige Strukturen der Dermis und Subcutis kennen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Die drei Hauptschichten der Haut</h3>
+                <p>Klicke auf die Schichten, um mehr zu erfahren:</p>
+
+                <div class="skin-layers">
+                    <div class="skin-layer epidermis" onclick="showLayerInfo('epidermis')">
+                        <h4>Epidermis (Oberhaut)</h4>
+                        <p>0,03 - 4 mm dick</p>
+                    </div>
+                    <div class="skin-layer dermis" onclick="showLayerInfo('dermis')">
+                        <h4>Dermis (Lederhaut)</h4>
+                        <p>0,5 - 1,5 mm dick</p>
+                    </div>
+                    <div class="skin-layer subcutis" onclick="showLayerInfo('subcutis')">
+                        <h4>Subcutis (Unterhaut)</h4>
+                        <p>variable Dicke</p>
+                    </div>
+                </div>
+
+                <div id="layerInfo" class="info-box" style="display:none;"></div>
+            </div>
+
+            <div class="card">
+                <h3>Die Epidermis im Detail</h3>
+                <p>Die Epidermis besteht aus mehreren Schichten (von außen nach innen):</p>
+
+                <table>
+                    <tr>
+                        <th>Schicht (lat.)</th>
+                        <th>Deutscher Name</th>
+                        <th>Funktion</th>
+                    </tr>
+                    <tr>
+                        <td>Stratum corneum</td>
+                        <td>Hornschicht</td>
+                        <td>Schutzbarriere, abgestorbene Zellen</td>
+                    </tr>
+                    <tr>
+                        <td>Stratum lucidum</td>
+                        <td>Glanzschicht</td>
+                        <td>Nur an Handflächen/Fußsohlen</td>
+                    </tr>
+                    <tr>
+                        <td>Stratum granulosum</td>
+                        <td>Körnerschicht</td>
+                        <td>Verhornung beginnt</td>
+                    </tr>
+                    <tr>
+                        <td>Stratum spinosum</td>
+                        <td>Stachelzellschicht</td>
+                        <td>Zellverbindungen (Desmosomen)</td>
+                    </tr>
+                    <tr>
+                        <td>Stratum basale</td>
+                        <td>Basalschicht</td>
+                        <td>Zellteilung, Melanozyten</td>
+                    </tr>
+                </table>
+
+                <div class="info-box important">
+                    <strong>Merke:</strong> Die Erneuerung der Epidermis dauert etwa 28 Tage. In dieser Zeit wandern die Zellen von der Basalschicht zur Hornschicht.
+                </div>
+            </div>
+
+            <!-- Übung 1: Drag and Drop -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 1: Drag & Drop - Ordne die Schichten richtig zu!</h4>
+                    <p>Ziehe die Begriffe in die passenden Kategorien:</p>
+
+                    <div class="drag-items" id="dragSource1">
+                        <div class="drag-item" draggable="true" data-answer="epidermis">Stratum corneum</div>
+                        <div class="drag-item" draggable="true" data-answer="dermis">Blutgefäße</div>
+                        <div class="drag-item" draggable="true" data-answer="epidermis">Melanozyten</div>
+                        <div class="drag-item" draggable="true" data-answer="subcutis">Fettzellen</div>
+                        <div class="drag-item" draggable="true" data-answer="dermis">Kollagenfasern</div>
+                        <div class="drag-item" draggable="true" data-answer="epidermis">Keratinozyten</div>
+                    </div>
+
+                    <div class="drag-container" style="margin-top: 20px;">
+                        <div class="drop-zone" data-zone="epidermis">
+                            <h5>Epidermis</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="dermis">
+                            <h5>Dermis</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="subcutis">
+                            <h5>Subcutis</h5>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback1"></div>
+                    <button class="btn btn-primary" onclick="checkDragDrop1()">Überprüfen</button>
+                    <button class="btn btn-secondary" onclick="resetDragDrop1()">Zurücksetzen</button>
+                </div>
+            </div>
+
+            <!-- Übung 2: Lückentext -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 2: Lückentext - Fülle die Lücken aus!</h4>
+                    <div class="lueckentext">
+                        <p>Die Haut ist das <input type="text" data-answer="größte" placeholder="???"> Organ des Körpers.
+                        Sie besteht aus drei Schichten: der <input type="text" data-answer="Epidermis" placeholder="???"> (Oberhaut),
+                        der <input type="text" data-answer="Dermis" placeholder="???"> (Lederhaut) und der
+                        <input type="text" data-answer="Subcutis" placeholder="???"> (Unterhaut).
+                        In der Basalschicht befinden sich die <input type="text" data-answer="Melanozyten" placeholder="???">,
+                        die für die Hautfarbe verantwortlich sind.</p>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                    <button class="btn btn-primary" onclick="checkLueckentext(2)">Überprüfen</button>
+                </div>
+            </div>
+
+            <!-- Übung 3: Wahr oder Falsch -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 3: Wahr oder Falsch?</h4>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Die Epidermis enthält keine Blutgefäße.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Die Subcutis ist die oberste Hautschicht.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Kollagenfasern befinden sich in der Dermis.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Die Hauterneuerung dauert etwa 7 Tage.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Modul 1 -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Quiz: Teste dein Wissen zur Anatomie!</h4>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>1. Welche Schicht der Epidermis ist für die Zellteilung verantwortlich?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q1_1" value="a"> Stratum corneum</label>
+                            <label><input type="radio" name="q1_1" value="b"> Stratum granulosum</label>
+                            <label><input type="radio" name="q1_1" value="c"> Stratum basale</label>
+                            <label><input type="radio" name="q1_1" value="d"> Stratum lucidum</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>2. Wie groß ist die Hautoberfläche eines Erwachsenen ungefähr?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q1_2" value="a"> 0,5-1 m</label>
+                            <label><input type="radio" name="q1_2" value="b"> 1,5-2 m</label>
+                            <label><input type="radio" name="q1_2" value="c"> 3-4 m</label>
+                            <label><input type="radio" name="q1_2" value="d"> 5-6 m</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>3. In welcher Hautschicht befinden sich die Fettzellen?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q1_3" value="a"> Subcutis</label>
+                            <label><input type="radio" name="q1_3" value="b"> Epidermis</label>
+                            <label><input type="radio" name="q1_3" value="c"> Dermis</label>
+                            <label><input type="radio" name="q1_3" value="d"> Stratum corneum</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="quizFeedback1"></div>
+                    <button class="btn btn-primary" onclick="checkQuiz(1)">Quiz auswerten</button>
+                </div>
+            </div>
+
+            <!-- Needle Game -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Geschicklichkeitsspiel: Hautzellen entfernen!</h4>
+                    <p>Die Haut erneuert sich alle 28 Tage. Hilf dabei, die abgestorbenen Hautzellen der Hornschicht zu entfernen! Bewege die Nadel mit der Maus und klicke, um die fliegenden Hautzellen zu treffen.</p>
+
+                    <div class="needle-game-ui">
+                        <div class="needle-game-stat">
+                            <div class="label">Punkte</div>
+                            <div class="value" id="needleScore">0</div>
+                        </div>
+                        <div class="needle-game-stat">
+                            <div class="label">Zeit</div>
+                            <div class="value time" id="needleTime">30</div>
+                        </div>
+                        <div class="needle-game-stat">
+                            <div class="label">Combo</div>
+                            <div class="value combo" id="needleCombo">x1</div>
+                        </div>
+                    </div>
+
+                    <div class="needle-game-container">
+                        <canvas id="needleGameCanvas" width="560" height="350"></canvas>
+                        <div class="needle-game-over" id="needleGameOver">
+                            <h3>Spiel beendet!</h3>
+                            <div class="final-score" id="needleFinalScore">0</div>
+                            <p>Hautzellen entfernt</p>
+                            <button class="btn btn-primary" onclick="startNeedleGame()">Nochmal spielen</button>
+                        </div>
+                    </div>
+
+                    <div class="needle-game-instructions">
+                        <p><strong>So geht's:</strong> Bewege die Maus über das Spielfeld. Klicke auf die fliegenden Hautzellen (rosa Kreise), um sie zu entfernen.</p>
+                        <p>Triff mehrere hintereinander für Combo-Bonus!</p>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button class="btn btn-primary" onclick="startNeedleGame()">Spiel starten</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(1)">Modul 1 abschließen </button>
+            </div>
+        </section>
+
+        <!-- MODUL 2: PHYSIOLOGIE -->
+        <section class="module" id="module2">
+            <div class="card">
+                <h2>Modul 2: Physiologie der Haut</h2>
+                <p>Die Haut erfüllt zahlreiche lebenswichtige Funktionen, die für das Überleben des Organismus essenziell sind.</p>
+
+                <div class="info-box">
+                    <strong>Lernziele:</strong>
+                    <ul class="content-list">
+                        <li>Die Hauptfunktionen der Haut erklären können</li>
+                        <li>Die Thermoregulation der Haut verstehen</li>
+                        <li>Die Bedeutung der Haut als Sinnesorgan kennen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Die wichtigsten Funktionen der Haut</h3>
+
+                <table>
+                    <tr>
+                        <th>Funktion</th>
+                        <th>Beschreibung</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Schutzfunktion</strong></td>
+                        <td>Barriere gegen Krankheitserreger, UV-Strahlung, mechanische Einwirkungen, Austrocknung</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thermoregulation</strong></td>
+                        <td>Regulation der Körpertemperatur durch Schweißbildung, Durchblutungsregulation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sinnesfunktion</strong></td>
+                        <td>Wahrnehmung von Druck, Berührung, Schmerz, Temperatur</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stoffwechsel</strong></td>
+                        <td>Vitamin-D-Synthese, Speicherung von Fett und Wasser</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Immunfunktion</strong></td>
+                        <td>Langerhans-Zellen als Teil des Immunsystems</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ausscheidung</strong></td>
+                        <td>Ausscheidung von Wasser, Salzen und Harnstoff über Schweiß</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Thermoregulation im Detail</h3>
+                <p>Die Haut spielt eine zentrale Rolle bei der Aufrechterhaltung der Körpertemperatur:</p>
+
+                <div class="info-box">
+                    <strong>Bei Hitze:</strong>
+                    <ul class="content-list">
+                        <li>Erweiterung der Blutgefäße (Vasodilatation)  mehr Wärmeabgabe</li>
+                        <li>Aktivierung der Schweißdrüsen  Verdunstungskälte</li>
+                        <li>Erschlaffung der Haarbalgmuskeln</li>
+                    </ul>
+                </div>
+
+                <div class="info-box important">
+                    <strong>Bei Kälte:</strong>
+                    <ul class="content-list">
+                        <li>Verengung der Blutgefäße (Vasokonstriktion)  weniger Wärmeabgabe</li>
+                        <li>Kontraktion der Haarbalgmuskeln  "Gänsehaut"</li>
+                        <li>Reduzierte Schweißproduktion</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Die Haut als Sinnesorgan</h3>
+                <p>In der Haut befinden sich verschiedene Rezeptoren:</p>
+
+                <table>
+                    <tr>
+                        <th>Rezeptor</th>
+                        <th>Wahrnehmung</th>
+                        <th>Lage</th>
+                    </tr>
+                    <tr>
+                        <td>Meissner-Körperchen</td>
+                        <td>Leichte Berührung</td>
+                        <td>Dermis (Papillarschicht)</td>
+                    </tr>
+                    <tr>
+                        <td>Merkel-Zellen</td>
+                        <td>Druck, Form</td>
+                        <td>Epidermis (Basalschicht)</td>
+                    </tr>
+                    <tr>
+                        <td>Vater-Pacini-Körperchen</td>
+                        <td>Vibration, tiefer Druck</td>
+                        <td>Subcutis</td>
+                    </tr>
+                    <tr>
+                        <td>Ruffini-Körperchen</td>
+                        <td>Dehnung</td>
+                        <td>Dermis</td>
+                    </tr>
+                    <tr>
+                        <td>Freie Nervenendigungen</td>
+                        <td>Schmerz, Temperatur</td>
+                        <td>überall in der Haut</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Übung: Drag & Drop Funktionen -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 1: Ordne die Begriffe den Funktionen zu!</h4>
+
+                    <div class="drag-items" id="dragSource2">
+                        <div class="drag-item" draggable="true" data-answer="schutz">Melanin</div>
+                        <div class="drag-item" draggable="true" data-answer="thermo">Schweißdrüsen</div>
+                        <div class="drag-item" draggable="true" data-answer="sinne">Meissner-Körperchen</div>
+                        <div class="drag-item" draggable="true" data-answer="stoffwechsel">Vitamin D</div>
+                        <div class="drag-item" draggable="true" data-answer="thermo">Vasokonstriktion</div>
+                        <div class="drag-item" draggable="true" data-answer="schutz">Hornschicht</div>
+                    </div>
+
+                    <div class="drag-container" style="margin-top: 20px;">
+                        <div class="drop-zone" data-zone="schutz">
+                            <h5>Schutzfunktion</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="thermo">
+                            <h5>Thermoregulation</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="sinne">
+                            <h5>Sinnesfunktion</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="stoffwechsel">
+                            <h5>Stoffwechsel</h5>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback3"></div>
+                    <button class="btn btn-primary" onclick="checkDragDrop2()">Überprüfen</button>
+                    <button class="btn btn-secondary" onclick="resetDragDrop2()">Zurücksetzen</button>
+                </div>
+            </div>
+
+            <!-- Lückentext -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 2: Lückentext - Thermoregulation</h4>
+                    <div class="lueckentext">
+                        <p>Bei Hitze kommt es zur <input type="text" data-answer="Vasodilatation" placeholder="???"> der Blutgefäße,
+                        wodurch mehr Wärme an die Umgebung abgegeben wird. Gleichzeitig werden die
+                        <input type="text" data-answer="Schweißdrüsen" placeholder="???"> aktiviert.
+                        Bei Kälte hingegen kommt es zur <input type="text" data-answer="Vasokonstriktion" placeholder="???">
+                        und die Haarbalgmuskeln kontrahieren, was als <input type="text" data-answer="Gänsehaut" placeholder="???"> sichtbar wird.</p>
+                    </div>
+                    <div class="feedback" id="feedback4"></div>
+                    <button class="btn btn-primary" onclick="checkLueckentext(4)">Überprüfen</button>
+                </div>
+            </div>
+
+            <!-- Wahr oder Falsch -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 3: Wahr oder Falsch?</h4>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Die Haut kann Vitamin D synthetisieren.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Bei Kälte erweitern sich die Blutgefäße der Haut.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Meissner-Körperchen nehmen leichte Berührungen wahr.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Langerhans-Zellen sind Teil des Immunsystems der Haut.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Schnelligkeitsspiel -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Schnelligkeitsspiel: Funktionen der Haut</h4>
+                    <p>Beantworte so viele Fragen wie möglich in 60 Sekunden!</p>
+
+                    <div class="speed-game" id="speedGame1">
+                        <div class="speed-timer" id="timer1">60</div>
+                        <div class="speed-score">Punkte: <span id="score1">0</span></div>
+                        <div class="speed-question" id="speedQuestion1">Klicke auf Start!</div>
+                        <div class="speed-options" id="speedOptions1" style="display:none;"></div>
+                        <button class="btn btn-primary" id="startSpeed1" onclick="startSpeedGame(1)">Start!</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Modul 2 -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Quiz: Teste dein Wissen zur Physiologie!</h4>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>1. Welcher Rezeptor ist für die Wahrnehmung von Vibrationen zuständig?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q2_1" value="a"> Meissner-Körperchen</label>
+                            <label><input type="radio" name="q2_1" value="b"> Vater-Pacini-Körperchen</label>
+                            <label><input type="radio" name="q2_1" value="c"> Merkel-Zellen</label>
+                            <label><input type="radio" name="q2_1" value="d"> Ruffini-Körperchen</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>2. Was passiert bei der Vasodilatation?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q2_2" value="a"> Die Blutgefäße verengen sich</label>
+                            <label><input type="radio" name="q2_2" value="b"> Die Schweißproduktion stoppt</label>
+                            <label><input type="radio" name="q2_2" value="c"> Die Blutgefäße erweitern sich</label>
+                            <label><input type="radio" name="q2_2" value="d"> Die Haut wird dicker</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="d">
+                        <p>3. Welches Vitamin kann die Haut unter UV-Einfluss bilden?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q2_3" value="a"> Vitamin A</label>
+                            <label><input type="radio" name="q2_3" value="b"> Vitamin C</label>
+                            <label><input type="radio" name="q2_3" value="c"> Vitamin B12</label>
+                            <label><input type="radio" name="q2_3" value="d"> Vitamin D</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="quizFeedback2"></div>
+                    <button class="btn btn-primary" onclick="checkQuiz(2)">Quiz auswerten</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(2)">Modul 2 abschließen </button>
+            </div>
+        </section>
+
+        <!-- MODUL 3: HAUTANHANGSGEBILDE -->
+        <section class="module" id="module3">
+            <div class="card">
+                <h2>Modul 3: Hautanhangsgebilde</h2>
+                <p>Zu den Hautanhangsgebilden gehören Haare, Nägel und Drüsen. Sie entwickeln sich aus der Epidermis und erfüllen wichtige Funktionen.</p>
+
+                <div class="info-box">
+                    <strong>Lernziele:</strong>
+                    <ul class="content-list">
+                        <li>Den Aufbau und die Funktion von Haaren erklären</li>
+                        <li>Die verschiedenen Drüsentypen der Haut unterscheiden</li>
+                        <li>Den Aufbau des Nagels beschreiben</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Das Haar</h3>
+                <p>Der Mensch hat ca. 100.000-150.000 Kopfhaare. Haare bestehen hauptsächlich aus Keratin.</p>
+
+                <table>
+                    <tr>
+                        <th>Struktur</th>
+                        <th>Beschreibung</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Haarschaft</strong></td>
+                        <td>Sichtbarer Teil des Haares oberhalb der Haut</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Haarwurzel</strong></td>
+                        <td>Im Haarfollikel eingebettet, enthält lebende Zellen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Haarzwiebel</strong></td>
+                        <td>Unterster Teil mit Haarpapille (Blutversorgung)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Haarfollikel</strong></td>
+                        <td>Einstülpung der Epidermis, umgibt die Haarwurzel</td>
+                    </tr>
+                    <tr>
+                        <td><strong>M. arrector pili</strong></td>
+                        <td>Haarbalgmuskel, verursacht "Gänsehaut"</td>
+                    </tr>
+                </table>
+
+                <div class="info-box important">
+                    <strong>Haarzyklus:</strong> Jedes Haar durchläuft drei Phasen: Wachstumsphase (Anagen, 2-6 Jahre), Übergangsphase (Katagen, 2-3 Wochen), Ruhephase (Telogen, 2-4 Monate). Pro Tag fallen etwa 50-100 Haare aus.
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Die Hautdrüsen</h3>
+
+                <table>
+                    <tr>
+                        <th>Drüsentyp</th>
+                        <th>Sekret</th>
+                        <th>Funktion</th>
+                        <th>Lokalisation</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Ekkrine Schweißdrüsen</strong></td>
+                        <td>Wässriger Schweiß</td>
+                        <td>Thermoregulation</td>
+                        <td>Gesamte Körperoberfläche</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Apokrine Schweißdrüsen</strong></td>
+                        <td>Eiweißhaltiger Schweiß</td>
+                        <td>Duftproduktion</td>
+                        <td>Achseln, Genitalbereich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Talgdrüsen</strong></td>
+                        <td>Talg (Sebum)</td>
+                        <td>Hautfettung, Schutz</td>
+                        <td>An Haarfollikel gebunden</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Der Nagel</h3>
+                <p>Nägel sind verhärtete Keratinplatten, die die Fingerspitzen schützen.</p>
+
+                <table>
+                    <tr>
+                        <th>Struktur</th>
+                        <th>Beschreibung</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Nagelplatte</strong></td>
+                        <td>Sichtbarer, harter Teil des Nagels</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nagelmatrix</strong></td>
+                        <td>Wachstumszone unter dem Nagelfalz</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nagelbett</strong></td>
+                        <td>Bindegewebe unter der Nagelplatte</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Lunula</strong></td>
+                        <td>Halbmondförmiger, weißer Bereich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nagelhäutchen (Cuticula)</strong></td>
+                        <td>Schützt die Nagelmatrix</td>
+                    </tr>
+                </table>
+
+                <div class="info-box">
+                    <strong>Wachstum:</strong> Fingernägel wachsen ca. 3-4 mm pro Monat, Fußnägel ca. 1 mm pro Monat.
+                </div>
+            </div>
+
+            <!-- Übung: Drag & Drop -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 1: Ordne die Begriffe richtig zu!</h4>
+
+                    <div class="drag-items" id="dragSource3">
+                        <div class="drag-item" draggable="true" data-answer="haar">Haarfollikel</div>
+                        <div class="drag-item" draggable="true" data-answer="druese">Talg</div>
+                        <div class="drag-item" draggable="true" data-answer="nagel">Lunula</div>
+                        <div class="drag-item" draggable="true" data-answer="haar">M. arrector pili</div>
+                        <div class="drag-item" draggable="true" data-answer="druese">Ekkrin</div>
+                        <div class="drag-item" draggable="true" data-answer="nagel">Nagelmatrix</div>
+                    </div>
+
+                    <div class="drag-container" style="margin-top: 20px;">
+                        <div class="drop-zone" data-zone="haar">
+                            <h5>Haar</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="druese">
+                            <h5>Drüsen</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="nagel">
+                            <h5>Nagel</h5>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback5"></div>
+                    <button class="btn btn-primary" onclick="checkDragDrop3()">Überprüfen</button>
+                    <button class="btn btn-secondary" onclick="resetDragDrop3()">Zurücksetzen</button>
+                </div>
+            </div>
+
+            <!-- Lückentext -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 2: Lückentext - Hautanhangsgebilde</h4>
+                    <div class="lueckentext">
+                        <p>Haare bestehen hauptsächlich aus <input type="text" data-answer="Keratin" placeholder="???">.
+                        Der sichtbare Teil des Haares heißt <input type="text" data-answer="Haarschaft" placeholder="???">.
+                        Die <input type="text" data-answer="Talgdrüsen" placeholder="???"> produzieren Talg zur Hautfettung.
+                        Die Wachstumszone des Nagels heißt <input type="text" data-answer="Nagelmatrix" placeholder="???">.
+                        Der halbmondförmige weiße Bereich am Nagel ist die <input type="text" data-answer="Lunula" placeholder="???>.</p>
+                    </div>
+                    <div class="feedback" id="feedback6"></div>
+                    <button class="btn btn-primary" onclick="checkLueckentext(6)">Überprüfen</button>
+                </div>
+            </div>
+
+            <!-- Wahr oder Falsch -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 3: Wahr oder Falsch?</h4>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Ekkrine Schweißdrüsen befinden sich am gesamten Körper.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Fingernägel und Fußnägel wachsen gleich schnell.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Der Haarzyklus besteht aus drei Phasen.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Talgdrüsen produzieren Schweiß.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Quiz: Hautanhangsgebilde</h4>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>1. Wie heißt die Wachstumsphase des Haares?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q3_1" value="a"> Telogen</label>
+                            <label><input type="radio" name="q3_1" value="b"> Anagen</label>
+                            <label><input type="radio" name="q3_1" value="c"> Katagen</label>
+                            <label><input type="radio" name="q3_1" value="d"> Merogen</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>2. Welche Drüsen sind für den Körpergeruch verantwortlich?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q3_2" value="a"> Ekkrine Schweißdrüsen</label>
+                            <label><input type="radio" name="q3_2" value="b"> Talgdrüsen</label>
+                            <label><input type="radio" name="q3_2" value="c"> Apokrine Schweißdrüsen</label>
+                            <label><input type="radio" name="q3_2" value="d"> Milchdrüsen</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>3. Wie viele Haare fallen durchschnittlich pro Tag aus?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q3_3" value="a"> 50-100</label>
+                            <label><input type="radio" name="q3_3" value="b"> 200-300</label>
+                            <label><input type="radio" name="q3_3" value="c"> 10-20</label>
+                            <label><input type="radio" name="q3_3" value="d"> 500-600</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="quizFeedback3"></div>
+                    <button class="btn btn-primary" onclick="checkQuiz(3)">Quiz auswerten</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(3)">Modul 3 abschließen</button>
+            </div>
+        </section>
+
+        <!-- MODUL 4: WUNDHEILUNG -->
+        <section class="module" id="module4">
+            <div class="card">
+                <h2>Modul 4: Wundheilung und Regeneration</h2>
+                <p>Die Haut hat eine erstaunliche Fähigkeit zur Selbstheilung. Die Wundheilung ist ein komplexer, phasenweise ablaufender Prozess.</p>
+
+                <div class="info-box">
+                    <strong>Lernziele:</strong>
+                    <ul class="content-list">
+                        <li>Die Phasen der Wundheilung benennen und erklären</li>
+                        <li>Primäre und sekundäre Wundheilung unterscheiden</li>
+                        <li>Faktoren kennen, die die Wundheilung beeinflussen</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Die vier Phasen der Wundheilung</h3>
+
+                <table>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Zeitraum</th>
+                        <th>Vorgänge</th>
+                    </tr>
+                    <tr>
+                        <td><strong>1. Exsudationsphase</strong><br>(Reinigungsphase)</td>
+                        <td>0-3 Tage</td>
+                        <td>Blutstillung, Blutgerinnung, Entzündungsreaktion, Wundreinigung durch Makrophagen</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Granulationsphase</strong><br>(Proliferationsphase)</td>
+                        <td>3-10 Tage</td>
+                        <td>Bildung von Granulationsgewebe, Neubildung von Blutgefäßen (Angiogenese), Fibroblastenaktivität</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Epithelisierungsphase</strong></td>
+                        <td>Ab Tag 7</td>
+                        <td>Überwachsen der Wunde durch Epithelzellen vom Wundrand aus</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Regenerationsphase</strong><br>(Remodeling)</td>
+                        <td>Wochen-Monate</td>
+                        <td>Narbenumbau, Kollagenreorganisation, Zugfestigkeit nimmt zu</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Wundheilungsarten</h3>
+
+                <div class="info-box">
+                    <strong>Primäre Wundheilung (p.p. = per primam):</strong>
+                    <ul class="content-list">
+                        <li>Glatte, saubere Wundränder</li>
+                        <li>Keine Infektion</li>
+                        <li>Direkte Annäherung der Wundränder (z.B. durch Naht)</li>
+                        <li>Minimale Narbenbildung</li>
+                        <li>Beispiel: chirurgische Schnittwunde</li>
+                    </ul>
+                </div>
+
+                <div class="info-box important">
+                    <strong>Sekundäre Wundheilung (p.s. = per secundam):</strong>
+                    <ul class="content-list">
+                        <li>Klaffende Wundränder, Gewebeverlust</li>
+                        <li>Wunde muss von unten aufgefüllt werden</li>
+                        <li>Länger dauernde Heilung</li>
+                        <li>Stärkere Narbenbildung</li>
+                        <li>Beispiel: Schürfwunde, infizierte Wunde</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Faktoren der Wundheilung</h3>
+
+                <table>
+                    <tr>
+                        <th>Fördernde Faktoren</th>
+                        <th>Hemmende Faktoren</th>
+                    </tr>
+                    <tr>
+                        <td>Gute Durchblutung</td>
+                        <td>Durchblutungsstörungen</td>
+                    </tr>
+                    <tr>
+                        <td>Ausreichende Ernährung (Protein, Vitamin C, Zink)</td>
+                        <td>Mangelernährung</td>
+                    </tr>
+                    <tr>
+                        <td>Sauerstoffversorgung</td>
+                        <td>Rauchen</td>
+                    </tr>
+                    <tr>
+                        <td>Feucht-warmes Wundmilieu</td>
+                        <td>Austrocknung der Wunde</td>
+                    </tr>
+                    <tr>
+                        <td>Infektionsfreiheit</td>
+                        <td>Infektion, Fremdkörper</td>
+                    </tr>
+                    <tr>
+                        <td>Junges Alter</td>
+                        <td>Hohes Alter, Diabetes mellitus</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Drag & Drop -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 1: Ordne die Vorgänge den Phasen zu!</h4>
+
+                    <div class="drag-items" id="dragSource4">
+                        <div class="drag-item" draggable="true" data-answer="exsudation">Blutstillung</div>
+                        <div class="drag-item" draggable="true" data-answer="granulation">Angiogenese</div>
+                        <div class="drag-item" draggable="true" data-answer="epithelisierung">Epithelzellen</div>
+                        <div class="drag-item" draggable="true" data-answer="regeneration">Narbenumbau</div>
+                        <div class="drag-item" draggable="true" data-answer="exsudation">Makrophagen</div>
+                        <div class="drag-item" draggable="true" data-answer="granulation">Fibroblasten</div>
+                    </div>
+
+                    <div class="drag-container" style="margin-top: 20px;">
+                        <div class="drop-zone" data-zone="exsudation">
+                            <h5>Exsudationsphase</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="granulation">
+                            <h5>Granulationsphase</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="epithelisierung">
+                            <h5>Epithelisierung</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="regeneration">
+                            <h5>Regeneration</h5>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback7"></div>
+                    <button class="btn btn-primary" onclick="checkDragDrop4()">Überprüfen</button>
+                    <button class="btn btn-secondary" onclick="resetDragDrop4()">Zurücksetzen</button>
+                </div>
+            </div>
+
+            <!-- Lückentext -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 2: Lückentext - Wundheilung</h4>
+                    <div class="lueckentext">
+                        <p>Die Wundheilung verläuft in <input type="text" data-answer="vier" placeholder="???"> Phasen.
+                        In der <input type="text" data-answer="Granulationsphase" placeholder="???"> werden neue Blutgefäße gebildet.
+                        Bei der <input type="text" data-answer="primären" placeholder="???"> Wundheilung liegen glatte Wundränder vor.
+                        <input type="text" data-answer="Vitamin C" placeholder="???"> und Zink fördern die Wundheilung.
+                        <input type="text" data-answer="Diabetes" placeholder="???"> kann die Wundheilung verzögern.</p>
+                    </div>
+                    <div class="feedback" id="feedback8"></div>
+                    <button class="btn btn-primary" onclick="checkLueckentext(8)">Überprüfen</button>
+                </div>
+            </div>
+
+            <!-- Wahr oder Falsch -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 3: Wahr oder Falsch?</h4>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Bei der sekundären Wundheilung entsteht keine Narbe.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Makrophagen sind an der Wundreinigung beteiligt.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Rauchen verschlechtert die Wundheilung.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Die Exsudationsphase dauert mehrere Wochen.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Quiz: Wundheilung</h4>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>1. In welcher Phase werden neue Blutgefäße gebildet?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q4_1" value="a"> Exsudationsphase</label>
+                            <label><input type="radio" name="q4_1" value="b"> Regenerationsphase</label>
+                            <label><input type="radio" name="q4_1" value="c"> Granulationsphase</label>
+                            <label><input type="radio" name="q4_1" value="d"> Epithelisierungsphase</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>2. Was bedeutet "per primam"?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q4_2" value="a"> Primäre Wundheilung</label>
+                            <label><input type="radio" name="q4_2" value="b"> Sekundäre Wundheilung</label>
+                            <label><input type="radio" name="q4_2" value="c"> Verzögerte Heilung</label>
+                            <label><input type="radio" name="q4_2" value="d"> Chronische Wunde</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>3. Welcher Nährstoff ist besonders wichtig für die Kollagensynthese?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q4_3" value="a"> Vitamin B12</label>
+                            <label><input type="radio" name="q4_3" value="b"> Vitamin C</label>
+                            <label><input type="radio" name="q4_3" value="c"> Vitamin K</label>
+                            <label><input type="radio" name="q4_3" value="d"> Vitamin E</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="quizFeedback4"></div>
+                    <button class="btn btn-primary" onclick="checkQuiz(4)">Quiz auswerten</button>
+                </div>
+            </div>
+
+            <!-- Schnelligkeitsspiel -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Schnelligkeitsspiel: Wundheilung</h4>
+                    <p>Beantworte so viele Fragen wie möglich in 45 Sekunden!</p>
+
+                    <div class="speed-game" id="speedGame2">
+                        <div class="speed-timer" id="timer2">45</div>
+                        <div class="speed-score">Punkte: <span id="score2">0</span></div>
+                        <div class="speed-question" id="speedQuestion2">Klicke auf Start!</div>
+                        <div class="speed-options" id="speedOptions2" style="display:none;"></div>
+                        <button class="btn btn-primary" id="startSpeed2" onclick="startSpeedGame2()">Start!</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(4)">Modul 4 abschließen</button>
+            </div>
+        </section>
+
+        <!-- MODUL 5: PATHOLOGIE -->
+        <section class="module" id="module5">
+            <div class="card">
+                <h2>Modul 5: Pathologie der Haut</h2>
+                <p>Die Haut kann von vielen verschiedenen Erkrankungen betroffen sein - von harmlosen Hautveränderungen bis hin zu bösartigen Tumoren.</p>
+
+                <div class="info-box">
+                    <strong>Lernziele:</strong>
+                    <ul class="content-list">
+                        <li>Häufige Hauterkrankungen benennen und beschreiben</li>
+                        <li>Effloreszenzenlehre verstehen</li>
+                        <li>Gutartige von bösartigen Hautveränderungen unterscheiden</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Primäre Effloreszenzen</h3>
+                <p>Effloreszenzen sind krankhafte Hautveränderungen. Primäre Effloreszenzen entstehen auf gesunder Haut:</p>
+
+                <table>
+                    <tr>
+                        <th>Effloreszenz</th>
+                        <th>Beschreibung</th>
+                        <th>Beispiel</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Macula (Fleck)</strong></td>
+                        <td>Farbveränderung ohne Niveauunterschied</td>
+                        <td>Sommersprossen, Vitiligo</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Papula (Knötchen)</strong></td>
+                        <td>Erhabene, solide Läsion < 1 cm</td>
+                        <td>Warze, Insektenstich</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nodus (Knoten)</strong></td>
+                        <td>Erhabene, solide Läsion > 1 cm</td>
+                        <td>Lipom, Tumor</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Vesicula (Bläschen)</strong></td>
+                        <td>Mit Flüssigkeit gefüllt < 1 cm</td>
+                        <td>Herpes simplex</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bulla (Blase)</strong></td>
+                        <td>Mit Flüssigkeit gefüllt > 1 cm</td>
+                        <td>Verbrennung, Pemphigus</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pustula (Pustel)</strong></td>
+                        <td>Mit Eiter gefüllt</td>
+                        <td>Akne, Follikulitis</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Urtica (Quaddel)</strong></td>
+                        <td>Flüchtige, juckende Erhebung</td>
+                        <td>Nesselsucht (Urtikaria)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h3>Häufige Hauterkrankungen</h3>
+
+                <div class="info-box">
+                    <strong>Akne vulgaris:</strong>
+                    <ul class="content-list">
+                        <li>Häufigste Hauterkrankung im Jugendalter</li>
+                        <li>Verstopfung der Talgdrüsen, Komedonen (Mitesser)</li>
+                        <li>Bakterielle Besiedelung (Propionibacterium acnes)</li>
+                        <li>Hormoneller Einfluss (Androgene)</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Neurodermitis (Atopisches Ekzem):</strong>
+                    <ul class="content-list">
+                        <li>Chronisch-entzündliche Hauterkrankung</li>
+                        <li>Starker Juckreiz, trockene Haut</li>
+                        <li>Genetische Veranlagung (Atopie)</li>
+                        <li>Schubweiser Verlauf</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Psoriasis (Schuppenflechte):</strong>
+                    <ul class="content-list">
+                        <li>Autoimmunerkrankung</li>
+                        <li>Silbrig-weiße Schuppen auf rotem Grund</li>
+                        <li>Beschleunigte Zellteilung der Epidermis</li>
+                        <li>Häufig an Ellenbogen, Knien, Kopfhaut</li>
+                    </ul>
+                </div>
+
+                <div class="info-box important">
+                    <strong>Hauttumore:</strong>
+                    <ul class="content-list">
+                        <li><strong>Basaliom:</strong> Häufigster Hauttumor, selten Metastasen</li>
+                        <li><strong>Spinaliom:</strong> Plattenepithelkarzinom, kann metastasieren</li>
+                        <li><strong>Melanom:</strong> Bösartigster Hauttumor, frühe Metastasierung</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>ABCDE-Regel für Melanome</h3>
+                <p>Zur Früherkennung verdächtiger Pigmentmale:</p>
+
+                <table>
+                    <tr>
+                        <th>Buchstabe</th>
+                        <th>Bedeutung</th>
+                        <th>Warnsignal</th>
+                    </tr>
+                    <tr>
+                        <td><strong>A</strong></td>
+                        <td>Asymmetrie</td>
+                        <td>Unregelmäßige Form</td>
+                    </tr>
+                    <tr>
+                        <td><strong>B</strong></td>
+                        <td>Begrenzung</td>
+                        <td>Unscharfe, ausgefranste Ränder</td>
+                    </tr>
+                    <tr>
+                        <td><strong>C</strong></td>
+                        <td>Color (Farbe)</td>
+                        <td>Mehrere Farbtöne, ungleichmäßig</td>
+                    </tr>
+                    <tr>
+                        <td><strong>D</strong></td>
+                        <td>Durchmesser</td>
+                        <td>> 6 mm</td>
+                    </tr>
+                    <tr>
+                        <td><strong>E</strong></td>
+                        <td>Erhabenheit/Evolution</td>
+                        <td>Veränderung im Verlauf</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Drag & Drop -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 1: Ordne die Effloreszenzen richtig zu!</h4>
+
+                    <div class="drag-items" id="dragSource5">
+                        <div class="drag-item" draggable="true" data-answer="fluessig">Vesicula</div>
+                        <div class="drag-item" draggable="true" data-answer="solid">Papula</div>
+                        <div class="drag-item" draggable="true" data-answer="fluessig">Bulla</div>
+                        <div class="drag-item" draggable="true" data-answer="solid">Nodus</div>
+                        <div class="drag-item" draggable="true" data-answer="eiter">Pustula</div>
+                        <div class="drag-item" draggable="true" data-answer="flach">Macula</div>
+                    </div>
+
+                    <div class="drag-container" style="margin-top: 20px;">
+                        <div class="drop-zone" data-zone="flach">
+                            <h5>Flache Läsionen</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="solid">
+                            <h5>Solide Erhebungen</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="fluessig">
+                            <h5>Flüssigkeitsgefüllt</h5>
+                        </div>
+                        <div class="drop-zone" data-zone="eiter">
+                            <h5>Eitergefüllt</h5>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="feedback9"></div>
+                    <button class="btn btn-primary" onclick="checkDragDrop5()">Überprüfen</button>
+                    <button class="btn btn-secondary" onclick="resetDragDrop5()">Zurücksetzen</button>
+                </div>
+            </div>
+
+            <!-- Lückentext -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 2: Lückentext - ABCDE-Regel</h4>
+                    <div class="lueckentext">
+                        <p>Das A steht für <input type="text" data-answer="Asymmetrie" placeholder="???">.
+                        Das B bedeutet <input type="text" data-answer="Begrenzung" placeholder="???">.
+                        C steht für <input type="text" data-answer="Color" placeholder="???"> (Farbe).
+                        D bedeutet <input type="text" data-answer="Durchmesser" placeholder="???">.
+                        E steht für <input type="text" data-answer="Evolution" placeholder="???"> oder Erhabenheit.</p>
+                    </div>
+                    <div class="feedback" id="feedback10"></div>
+                    <button class="btn btn-primary" onclick="checkLueckentext(10)">Überprüfen</button>
+                </div>
+            </div>
+
+            <!-- Wahr oder Falsch -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Übung 3: Wahr oder Falsch?</h4>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Das Melanom ist der bösartigste Hauttumor.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="false">
+                        <p>Psoriasis ist eine bakterielle Infektion.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Eine Pustel ist mit Eiter gefüllt.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+
+                    <div class="tf-question" data-correct="true">
+                        <p>Neurodermitis verläuft schubweise.</p>
+                        <div class="tf-buttons">
+                            <button class="true-btn" onclick="checkTF(this, true)">Wahr</button>
+                            <button class="false-btn" onclick="checkTF(this, false)">Falsch</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="card">
+                <div class="exercise">
+                    <h4>Quiz: Pathologie der Haut</h4>
+
+                    <div class="quiz-question" data-correct="d">
+                        <p>1. Was ist KEINE primäre Effloreszenz?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q5_1" value="a"> Papula</label>
+                            <label><input type="radio" name="q5_1" value="b"> Macula</label>
+                            <label><input type="radio" name="q5_1" value="c"> Vesicula</label>
+                            <label><input type="radio" name="q5_1" value="d"> Kruste</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>2. Welches Bakterium spielt bei Akne eine wichtige Rolle?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q5_2" value="a"> Staphylococcus aureus</label>
+                            <label><input type="radio" name="q5_2" value="b"> Propionibacterium acnes</label>
+                            <label><input type="radio" name="q5_2" value="c"> Streptococcus pyogenes</label>
+                            <label><input type="radio" name="q5_2" value="d"> Escherichia coli</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>3. Was ist typisch für Psoriasis?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="q5_3" value="a"> Eitergefüllte Pusteln</label>
+                            <label><input type="radio" name="q5_3" value="b"> Flüssigkeitsgefüllte Blasen</label>
+                            <label><input type="radio" name="q5_3" value="c"> Silbrig-weiße Schuppen</label>
+                            <label><input type="radio" name="q5_3" value="d"> Juckende Quaddeln</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="quizFeedback5"></div>
+                    <button class="btn btn-primary" onclick="checkQuiz(5)">Quiz auswerten</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(5)">Modul 5 abschließen</button>
+            </div>
+        </section>
+
+        <!-- MODUL 6: ABSCHLUSSTEST -->
+        <section class="module" id="module6">
+            <div class="card">
+                <h2>Modul 6: Abschlusstest</h2>
+                <p>Teste dein gesamtes Wissen über die Haut! Dieser Test umfasst alle Themen der Module 1-5.</p>
+
+                <div class="info-box">
+                    <strong>Hinweise zum Test:</strong>
+                    <ul class="content-list">
+                        <li>Der Test enthält 15 Fragen aus allen Bereichen</li>
+                        <li>Beantworte alle Fragen, bevor du auswertest</li>
+                        <li>Mind. 80% richtig = Bestanden!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="exercise">
+                    <h4>Abschlusstest: Alle Module</h4>
+
+                    <!-- Anatomie Fragen -->
+                    <div class="quiz-question" data-correct="b">
+                        <p>1. Wie viele Hauptschichten hat die Haut?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_1" value="a"> 2</label>
+                            <label><input type="radio" name="final_1" value="b"> 3</label>
+                            <label><input type="radio" name="final_1" value="c"> 4</label>
+                            <label><input type="radio" name="final_1" value="d"> 5</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>2. In welcher Schicht befinden sich die Melanozyten?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_2" value="a"> Stratum corneum</label>
+                            <label><input type="radio" name="final_2" value="b"> Dermis</label>
+                            <label><input type="radio" name="final_2" value="c"> Stratum basale</label>
+                            <label><input type="radio" name="final_2" value="d"> Subcutis</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>3. Wie lange dauert die Erneuerung der Epidermis?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_3" value="a"> Ca. 28 Tage</label>
+                            <label><input type="radio" name="final_3" value="b"> Ca. 7 Tage</label>
+                            <label><input type="radio" name="final_3" value="c"> Ca. 60 Tage</label>
+                            <label><input type="radio" name="final_3" value="d"> Ca. 3 Monate</label>
+                        </div>
+                    </div>
+
+                    <!-- Physiologie Fragen -->
+                    <div class="quiz-question" data-correct="d">
+                        <p>4. Welches Vitamin wird in der Haut unter UV-Einfluss gebildet?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_4" value="a"> Vitamin A</label>
+                            <label><input type="radio" name="final_4" value="b"> Vitamin C</label>
+                            <label><input type="radio" name="final_4" value="c"> Vitamin B12</label>
+                            <label><input type="radio" name="final_4" value="d"> Vitamin D</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>5. Was passiert bei Kälte mit den Blutgefäßen der Haut?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_5" value="a"> Sie erweitern sich (Vasodilatation)</label>
+                            <label><input type="radio" name="final_5" value="b"> Sie verengen sich (Vasokonstriktion)</label>
+                            <label><input type="radio" name="final_5" value="c"> Sie bleiben unverändert</label>
+                            <label><input type="radio" name="final_5" value="d"> Sie werden durchlässiger</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>6. Welcher Rezeptor nimmt Vibrationen wahr?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_6" value="a"> Meissner-Körperchen</label>
+                            <label><input type="radio" name="final_6" value="b"> Merkel-Zellen</label>
+                            <label><input type="radio" name="final_6" value="c"> Vater-Pacini-Körperchen</label>
+                            <label><input type="radio" name="final_6" value="d"> Ruffini-Körperchen</label>
+                        </div>
+                    </div>
+
+                    <!-- Hautanhangsgebilde Fragen -->
+                    <div class="quiz-question" data-correct="b">
+                        <p>7. Woraus bestehen Haare und Nägel hauptsächlich?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_7" value="a"> Kollagen</label>
+                            <label><input type="radio" name="final_7" value="b"> Keratin</label>
+                            <label><input type="radio" name="final_7" value="c"> Elastin</label>
+                            <label><input type="radio" name="final_7" value="d"> Melanin</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>8. Welche Drüsen sind für die Thermoregulation zuständig?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_8" value="a"> Ekkrine Schweißdrüsen</label>
+                            <label><input type="radio" name="final_8" value="b"> Apokrine Schweißdrüsen</label>
+                            <label><input type="radio" name="final_8" value="c"> Talgdrüsen</label>
+                            <label><input type="radio" name="final_8" value="d"> Duftdrüsen</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="c">
+                        <p>9. Wie heißt die Wachstumsphase des Haares?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_9" value="a"> Telogen</label>
+                            <label><input type="radio" name="final_9" value="b"> Katagen</label>
+                            <label><input type="radio" name="final_9" value="c"> Anagen</label>
+                            <label><input type="radio" name="final_9" value="d"> Merogen</label>
+                        </div>
+                    </div>
+
+                    <!-- Wundheilung Fragen -->
+                    <div class="quiz-question" data-correct="a">
+                        <p>10. In welcher Phase der Wundheilung werden neue Blutgefäße gebildet?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_10" value="a"> Granulationsphase</label>
+                            <label><input type="radio" name="final_10" value="b"> Exsudationsphase</label>
+                            <label><input type="radio" name="final_10" value="c"> Epithelisierungsphase</label>
+                            <label><input type="radio" name="final_10" value="d"> Regenerationsphase</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="d">
+                        <p>11. Was fördert die Wundheilung NICHT?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_11" value="a"> Gute Durchblutung</label>
+                            <label><input type="radio" name="final_11" value="b"> Vitamin C</label>
+                            <label><input type="radio" name="final_11" value="c"> Feucht-warmes Wundmilieu</label>
+                            <label><input type="radio" name="final_11" value="d"> Rauchen</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="b">
+                        <p>12. Was bedeutet "per primam"?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_12" value="a"> Sekundäre Wundheilung</label>
+                            <label><input type="radio" name="final_12" value="b"> Primäre Wundheilung</label>
+                            <label><input type="radio" name="final_12" value="c"> Chronische Wunde</label>
+                            <label><input type="radio" name="final_12" value="d"> Infizierte Wunde</label>
+                        </div>
+                    </div>
+
+                    <!-- Pathologie Fragen -->
+                    <div class="quiz-question" data-correct="c">
+                        <p>13. Was ist der bösartigste Hauttumor?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_13" value="a"> Basaliom</label>
+                            <label><input type="radio" name="final_13" value="b"> Spinaliom</label>
+                            <label><input type="radio" name="final_13" value="c"> Melanom</label>
+                            <label><input type="radio" name="final_13" value="d"> Lipom</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="a">
+                        <p>14. Wofür steht das "A" in der ABCDE-Regel?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_14" value="a"> Asymmetrie</label>
+                            <label><input type="radio" name="final_14" value="b"> Aussehen</label>
+                            <label><input type="radio" name="final_14" value="c"> Alter</label>
+                            <label><input type="radio" name="final_14" value="d"> Ausdehnung</label>
+                        </div>
+                    </div>
+
+                    <div class="quiz-question" data-correct="d">
+                        <p>15. Was ist typisch für Psoriasis?</p>
+                        <div class="quiz-options">
+                            <label><input type="radio" name="final_15" value="a"> Eitrige Pusteln</label>
+                            <label><input type="radio" name="final_15" value="b"> Flüssigkeitsgefüllte Blasen</label>
+                            <label><input type="radio" name="final_15" value="c"> Juckende Quaddeln</label>
+                            <label><input type="radio" name="final_15" value="d"> Silbrig-weiße Schuppen</label>
+                        </div>
+                    </div>
+
+                    <div class="feedback" id="finalFeedback"></div>
+                    <button class="btn btn-primary" onclick="checkFinalTest()">Test auswerten</button>
+                </div>
+            </div>
+
+            <!-- Zertifikat -->
+            <div class="card" id="certificateCard" style="display: none;">
+                <div class="certificate">
+                    <h2>Zertifikat</h2>
+                    <div class="medal">🏆</div>
+                    <p>Hiermit wird bestätigt, dass</p>
+                    <input type="text" id="studentName" placeholder="Dein Name">
+                    <p>den Lernpfad</p>
+                    <h3>"Die Haut - Anatomie, Physiologie & Pathologie"</h3>
+                    <p>erfolgreich abgeschlossen hat.</p>
+                    <p id="certificateScore"></p>
+                    <p id="certificateDate"></p>
+                    <button class="btn btn-primary" onclick="printCertificate()">Zertifikat drucken</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn btn-success" onclick="completeModule(6)">Lernpfad abschließen</button>
+                <button class="btn btn-secondary" onclick="resetProgress()">Fortschritt zurücksetzen</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Fortschritt speichern
+        let progress = JSON.parse(localStorage.getItem('hautLernpfad')) || {
+            completedModules: [],
+            totalScore: 0
+        };
+
+        // Seite initialisieren
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            initDragAndDrop();
+        });
+
+        // Modul anzeigen
+        function showModule(num) {
+            document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+            document.querySelectorAll('.module-nav button').forEach(b => b.classList.remove('active'));
+
+            document.getElementById('module' + num).classList.add('active');
+            document.getElementById('nav' + num).classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fortschritt aktualisieren
+        function updateProgress() {
+            const percentage = Math.round((progress.completedModules.length / 6) * 100);
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressBar').textContent = percentage + '%';
+
+            progress.completedModules.forEach(num => {
+                document.getElementById('nav' + num).classList.add('completed');
+            });
+
+            localStorage.setItem('hautLernpfad', JSON.stringify(progress));
+        }
+
+        // Modul abschließen
+        function completeModule(num) {
+            if (!progress.completedModules.includes(num)) {
+                progress.completedModules.push(num);
+                updateProgress();
+            }
+
+            if (num < 6) {
+                showModule(num + 1);
+            }
+        }
+
+        // Schicht-Info anzeigen
+        function showLayerInfo(layer) {
+            const info = {
+                epidermis: '<strong>Epidermis (Oberhaut):</strong> Die äußerste Schicht besteht aus mehrschichtigem, verhorntem Plattenepithel. Sie enthält keine Blutgefäße und wird durch Diffusion aus der Dermis ernährt. Wichtige Zellen: Keratinozyten (90%), Melanozyten (Pigment), Langerhans-Zellen (Immunabwehr), Merkel-Zellen (Tastsinn).',
+                dermis: '<strong>Dermis (Lederhaut):</strong> Besteht aus Bindegewebe mit Kollagen- und Elastinfasern. Enthält Blutgefäße, Lymphgefäße, Nerven, Haarfollikel und Drüsen. Unterteilt in Papillarschicht (Stratum papillare) und Netzschicht (Stratum reticulare).',
+                subcutis: '<strong>Subcutis (Unterhaut):</strong> Besteht hauptsächlich aus Fettgewebe (Fettzellen/Adipozyten). Dient als Energiespeicher, Wärmeisolation und mechanischer Schutz. Die Dicke variiert je nach Körperregion und Ernährungszustand.'
+            };
+
+            const infoDiv = document.getElementById('layerInfo');
+            infoDiv.innerHTML = info[layer];
+            infoDiv.style.display = 'block';
+        }
+
+        // Drag and Drop initialisieren
+        function initDragAndDrop() {
+            const dragItems = document.querySelectorAll('.drag-item');
+            const dropZones = document.querySelectorAll('.drop-zone');
+
+            dragItems.forEach(item => {
+                item.addEventListener('dragstart', handleDragStart);
+                item.addEventListener('dragend', handleDragEnd);
+            });
+
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', handleDragOver);
+                zone.addEventListener('dragleave', handleDragLeave);
+                zone.addEventListener('drop', handleDrop);
+            });
+
+            // Auch fr drag-items Container
+            document.querySelectorAll('.drag-items').forEach(container => {
+                container.addEventListener('dragover', handleDragOver);
+                container.addEventListener('dragleave', handleDragLeave);
+                container.addEventListener('drop', handleDropBack);
+            });
+        }
+
+        let draggedItem = null;
+
+        function handleDragStart(e) {
+            draggedItem = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragEnd(e) {
+            this.classList.remove('dragging');
+            document.querySelectorAll('.drop-zone').forEach(zone => {
+                zone.classList.remove('drag-over');
+            });
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            this.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (draggedItem) {
+                this.appendChild(draggedItem);
+            }
+        }
+
+        function handleDropBack(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (draggedItem) {
+                this.appendChild(draggedItem);
+            }
+        }
+
+        // Drag & Drop prüfen (Modul 1)
+        function checkDragDrop1() {
+            const zones = document.querySelectorAll('#module1 .drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.answer === zoneType) {
+                        correct++;
+                        zone.classList.add('correct');
+                        zone.classList.remove('incorrect');
+                    } else {
+                        zone.classList.add('incorrect');
+                        zone.classList.remove('correct');
+                    }
+                });
+            });
+
+            showFeedback('feedback1', correct, total);
+        }
+
+        function resetDragDrop1() {
+            const source = document.getElementById('dragSource1');
+            const items = document.querySelectorAll('#module1 .drop-zone .drag-item');
+            items.forEach(item => source.appendChild(item));
+            document.querySelectorAll('#module1 .drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('feedback1').classList.remove('show');
+        }
+
+        // Drag & Drop prüfen (Modul 2)
+        function checkDragDrop2() {
+            const zones = document.querySelectorAll('#module2 .drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.answer === zoneType) {
+                        correct++;
+                    }
+                });
+
+                if (items.length > 0) {
+                    const allCorrect = Array.from(items).every(item => item.dataset.answer === zoneType);
+                    zone.classList.toggle('correct', allCorrect);
+                    zone.classList.toggle('incorrect', !allCorrect);
+                }
+            });
+
+            showFeedback('feedback3', correct, total);
+        }
+
+        function resetDragDrop2() {
+            const source = document.getElementById('dragSource2');
+            const items = document.querySelectorAll('#module2 .drop-zone .drag-item');
+            items.forEach(item => source.appendChild(item));
+            document.querySelectorAll('#module2 .drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('feedback3').classList.remove('show');
+        }
+
+        // Lückentext prüfen
+        function checkLueckentext(feedbackNum) {
+            const container = document.getElementById('feedback' + feedbackNum).parentElement;
+            const inputs = container.querySelectorAll('input[type="text"]');
+            let correct = 0;
+
+            inputs.forEach(input => {
+                const answer = input.dataset.answer.toLowerCase();
+                const userAnswer = input.value.trim().toLowerCase();
+
+                if (userAnswer === answer ||
+                    (answer === 'größte' && userAnswer === 'grosste') ||
+                    (answer === 'gänsehaut' && userAnswer === 'gaensehaut') ||
+                    (answer === 'schweißdrüsen' && userAnswer === 'schweissdruesen')) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    correct++;
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            });
+
+            showFeedback('feedback' + feedbackNum, correct, inputs.length);
+        }
+
+        // Wahr/Falsch prüfen
+        function checkTF(button, answer) {
+            const question = button.closest('.tf-question');
+            const correctAnswer = question.dataset.correct === 'true';
+            const buttons = question.querySelectorAll('.tf-buttons button');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('selected-correct', 'selected-incorrect');
+                btn.disabled = true;
+            });
+
+            if (answer === correctAnswer) {
+                button.classList.add('selected-correct');
+            } else {
+                button.classList.add('selected-incorrect');
+                // Zeige richtige Antwort
+                if (correctAnswer) {
+                    question.querySelector('.true-btn').classList.add('selected-correct');
+                } else {
+                    question.querySelector('.false-btn').classList.add('selected-correct');
+                }
+            }
+        }
+
+        // Quiz prüfen
+        function checkQuiz(moduleNum) {
+            const container = document.getElementById('module' + moduleNum);
+            const questions = container.querySelectorAll('.quiz-question');
+            let correct = 0;
+
+            questions.forEach(question => {
+                const correctAnswer = question.dataset.correct;
+                const selected = question.querySelector('input:checked');
+                const labels = question.querySelectorAll('label');
+
+                labels.forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                    const input = label.querySelector('input');
+                    if (input.value === correctAnswer) {
+                        label.classList.add('correct');
+                    }
+                });
+
+                if (selected) {
+                    const selectedLabel = selected.parentElement;
+                    if (selected.value === correctAnswer) {
+                        correct++;
+                    } else {
+                        selectedLabel.classList.add('incorrect');
+                    }
+                }
+            });
+
+            showFeedback('quizFeedback' + moduleNum, correct, questions.length);
+        }
+
+        // Feedback anzeigen
+        function showFeedback(elementId, correct, total) {
+            const feedback = document.getElementById(elementId);
+            const percentage = Math.round((correct / total) * 100);
+
+            feedback.className = 'feedback show';
+
+            if (percentage >= 80) {
+                feedback.classList.add('success');
+                feedback.innerHTML = `Sehr gut! ${correct} von ${total} richtig (${percentage}%)`;
+            } else if (percentage >= 50) {
+                feedback.classList.add('success');
+                feedback.innerHTML = `Gut gemacht! ${correct} von ${total} richtig (${percentage}%)`;
+            } else {
+                feedback.classList.add('error');
+                feedback.innerHTML = `Weiter üben! ${correct} von ${total} richtig (${percentage}%)`;
+            }
+        }
+
+        // Schnelligkeitsspiel
+        const speedQuestions = [
+            { q: "Welche Funktion hat Melanin?", a: ["UV-Schutz", "Wärme", "Tastsinn", "Elastizität"], c: 0 },
+            { q: "Was ist Vasodilatation?", a: ["Gefäßverengung", "Gefäßerweiterung", "Schweißbildung", "Hornbildung"], c: 1 },
+            { q: "Wo befinden sich Fettzellen?", a: ["Epidermis", "Dermis", "Subcutis", "Stratum corneum"], c: 2 },
+            { q: "Was nehmen Meissner-Körperchen wahr?", a: ["Schmerz", "Temperatur", "Berührung", "Vibration"], c: 2 },
+            { q: "Wie lange dauert die Hauterneuerung?", a: ["7 Tage", "14 Tage", "28 Tage", "60 Tage"], c: 2 },
+            { q: "Welches Vitamin bildet die Haut?", a: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"], c: 3 },
+            { q: "Was ist die Hornschicht?", a: ["Stratum basale", "Stratum corneum", "Dermis", "Subcutis"], c: 1 },
+            { q: "Was verursacht Gänsehaut?", a: ["Schweißdrüsen", "Fettzellen", "Haarbalgmuskeln", "Melanozyten"], c: 2 },
+        ];
+
+        let speedTimer, speedScore, speedTimeLeft, currentSpeedQuestion;
+
+        function startSpeedGame(gameNum) {
+            speedScore = 0;
+            speedTimeLeft = 60;
+            document.getElementById('score' + gameNum).textContent = '0';
+            document.getElementById('timer' + gameNum).textContent = '60';
+            document.getElementById('startSpeed' + gameNum).style.display = 'none';
+            document.getElementById('speedOptions' + gameNum).style.display = 'grid';
+
+            speedTimer = setInterval(() => {
+                speedTimeLeft--;
+                document.getElementById('timer' + gameNum).textContent = speedTimeLeft;
+
+                if (speedTimeLeft <= 0) {
+                    endSpeedGame(gameNum);
+                }
+            }, 1000);
+
+            showSpeedQuestion(gameNum);
+        }
+
+        function showSpeedQuestion(gameNum) {
+            const randomIndex = Math.floor(Math.random() * speedQuestions.length);
+            currentSpeedQuestion = speedQuestions[randomIndex];
+
+            document.getElementById('speedQuestion' + gameNum).textContent = currentSpeedQuestion.q;
+
+            const optionsDiv = document.getElementById('speedOptions' + gameNum);
+            optionsDiv.innerHTML = '';
+
+            currentSpeedQuestion.a.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = answer;
+                btn.onclick = () => checkSpeedAnswer(gameNum, index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkSpeedAnswer(gameNum, answerIndex) {
+            if (answerIndex === currentSpeedQuestion.c) {
+                speedScore += 10;
+                document.getElementById('score' + gameNum).textContent = speedScore;
+            }
+            showSpeedQuestion(gameNum);
+        }
+
+        function endSpeedGame(gameNum) {
+            clearInterval(speedTimer);
+            document.getElementById('speedQuestion' + gameNum).innerHTML =
+                `<strong>Zeit abgelaufen!</strong><br>Deine Punktzahl: ${speedScore}`;
+            document.getElementById('speedOptions' + gameNum).style.display = 'none';
+            document.getElementById('startSpeed' + gameNum).style.display = 'inline-block';
+            document.getElementById('startSpeed' + gameNum).textContent = 'Nochmal spielen';
+        }
+
+        // Drag & Drop für Modul 3
+        function checkDragDrop3() {
+            const zones = document.querySelectorAll('#module3 .drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.answer === zoneType) {
+                        correct++;
+                    }
+                });
+
+                if (items.length > 0) {
+                    const allCorrect = Array.from(items).every(item => item.dataset.answer === zoneType);
+                    zone.classList.toggle('correct', allCorrect);
+                    zone.classList.toggle('incorrect', !allCorrect);
+                }
+            });
+
+            showFeedback('feedback5', correct, total);
+        }
+
+        function resetDragDrop3() {
+            const source = document.getElementById('dragSource3');
+            const items = document.querySelectorAll('#module3 .drop-zone .drag-item');
+            items.forEach(item => source.appendChild(item));
+            document.querySelectorAll('#module3 .drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('feedback5').classList.remove('show');
+        }
+
+        // Drag & Drop für Modul 4
+        function checkDragDrop4() {
+            const zones = document.querySelectorAll('#module4 .drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.answer === zoneType) {
+                        correct++;
+                    }
+                });
+
+                if (items.length > 0) {
+                    const allCorrect = Array.from(items).every(item => item.dataset.answer === zoneType);
+                    zone.classList.toggle('correct', allCorrect);
+                    zone.classList.toggle('incorrect', !allCorrect);
+                }
+            });
+
+            showFeedback('feedback7', correct, total);
+        }
+
+        function resetDragDrop4() {
+            const source = document.getElementById('dragSource4');
+            const items = document.querySelectorAll('#module4 .drop-zone .drag-item');
+            items.forEach(item => source.appendChild(item));
+            document.querySelectorAll('#module4 .drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('feedback7').classList.remove('show');
+        }
+
+        // Drag & Drop für Modul 5
+        function checkDragDrop5() {
+            const zones = document.querySelectorAll('#module5 .drop-zone');
+            let correct = 0;
+            let total = 0;
+
+            zones.forEach(zone => {
+                const zoneType = zone.dataset.zone;
+                const items = zone.querySelectorAll('.drag-item');
+
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.answer === zoneType) {
+                        correct++;
+                    }
+                });
+
+                if (items.length > 0) {
+                    const allCorrect = Array.from(items).every(item => item.dataset.answer === zoneType);
+                    zone.classList.toggle('correct', allCorrect);
+                    zone.classList.toggle('incorrect', !allCorrect);
+                }
+            });
+
+            showFeedback('feedback9', correct, total);
+        }
+
+        function resetDragDrop5() {
+            const source = document.getElementById('dragSource5');
+            const items = document.querySelectorAll('#module5 .drop-zone .drag-item');
+            items.forEach(item => source.appendChild(item));
+            document.querySelectorAll('#module5 .drop-zone').forEach(zone => {
+                zone.classList.remove('correct', 'incorrect');
+            });
+            document.getElementById('feedback9').classList.remove('show');
+        }
+
+        // Schnelligkeitsspiel 2 (Wundheilung)
+        const speedQuestions2 = [
+            { q: "Wie viele Phasen hat die Wundheilung?", a: ["2", "3", "4", "5"], c: 2 },
+            { q: "Was bilden Fibroblasten?", a: ["Melanin", "Kollagen", "Keratin", "Talg"], c: 1 },
+            { q: "Was ist Angiogenese?", a: ["Zelltod", "Gefäßneubildung", "Narbenbildung", "Verhornung"], c: 1 },
+            { q: "Primäre Wundheilung heißt?", a: ["per secundam", "per primam", "per tertiam", "per quartam"], c: 1 },
+            { q: "Was hemmt die Wundheilung?", a: ["Vitamin C", "Zink", "Rauchen", "Sauerstoff"], c: 2 },
+            { q: "Welche Zellen reinigen Wunden?", a: ["Fibroblasten", "Melanozyten", "Makrophagen", "Keratinozyten"], c: 2 },
+        ];
+
+        let speedTimer2, speedScore2, speedTimeLeft2, currentSpeedQuestion2;
+
+        function startSpeedGame2() {
+            speedScore2 = 0;
+            speedTimeLeft2 = 45;
+            document.getElementById('score2').textContent = '0';
+            document.getElementById('timer2').textContent = '45';
+            document.getElementById('startSpeed2').style.display = 'none';
+            document.getElementById('speedOptions2').style.display = 'grid';
+
+            speedTimer2 = setInterval(() => {
+                speedTimeLeft2--;
+                document.getElementById('timer2').textContent = speedTimeLeft2;
+
+                if (speedTimeLeft2 <= 0) {
+                    endSpeedGame2();
+                }
+            }, 1000);
+
+            showSpeedQuestion2();
+        }
+
+        function showSpeedQuestion2() {
+            const randomIndex = Math.floor(Math.random() * speedQuestions2.length);
+            currentSpeedQuestion2 = speedQuestions2[randomIndex];
+
+            document.getElementById('speedQuestion2').textContent = currentSpeedQuestion2.q;
+
+            const optionsDiv = document.getElementById('speedOptions2');
+            optionsDiv.innerHTML = '';
+
+            currentSpeedQuestion2.a.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = answer;
+                btn.onclick = () => checkSpeedAnswer2(index);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkSpeedAnswer2(answerIndex) {
+            if (answerIndex === currentSpeedQuestion2.c) {
+                speedScore2 += 10;
+                document.getElementById('score2').textContent = speedScore2;
+            }
+            showSpeedQuestion2();
+        }
+
+        function endSpeedGame2() {
+            clearInterval(speedTimer2);
+            document.getElementById('speedQuestion2').innerHTML =
+                `<strong>Zeit abgelaufen!</strong><br>Deine Punktzahl: ${speedScore2}`;
+            document.getElementById('speedOptions2').style.display = 'none';
+            document.getElementById('startSpeed2').style.display = 'inline-block';
+            document.getElementById('startSpeed2').textContent = 'Nochmal spielen';
+        }
+
+        // Abschlusstest prüfen
+        function checkFinalTest() {
+            const container = document.getElementById('module6');
+            const questions = container.querySelectorAll('.quiz-question');
+            let correct = 0;
+
+            questions.forEach((question, index) => {
+                const correctAnswer = question.dataset.correct;
+                const selected = question.querySelector('input:checked');
+                const labels = question.querySelectorAll('label');
+
+                labels.forEach(label => {
+                    label.classList.remove('correct', 'incorrect');
+                    const input = label.querySelector('input');
+                    if (input.value === correctAnswer) {
+                        label.classList.add('correct');
+                    }
+                });
+
+                if (selected) {
+                    const selectedLabel = selected.parentElement;
+                    if (selected.value === correctAnswer) {
+                        correct++;
+                    } else {
+                        selectedLabel.classList.add('incorrect');
+                    }
+                }
+            });
+
+            const total = questions.length;
+            const percentage = Math.round((correct / total) * 100);
+            const feedback = document.getElementById('finalFeedback');
+
+            feedback.className = 'feedback show';
+
+            if (percentage >= 80) {
+                feedback.classList.add('success');
+                feedback.innerHTML = `Herzlichen Glückwunsch! Du hast ${correct} von ${total} Fragen richtig beantwortet (${percentage}%). Test bestanden!`;
+
+                // Zertifikat anzeigen
+                document.getElementById('certificateCard').style.display = 'block';
+                document.getElementById('certificateScore').textContent = `Ergebnis: ${percentage}%`;
+                document.getElementById('certificateDate').textContent = `Datum: ${new Date().toLocaleDateString('de-DE')}`;
+            } else {
+                feedback.classList.add('error');
+                feedback.innerHTML = `Du hast ${correct} von ${total} Fragen richtig beantwortet (${percentage}%). Du brauchst mindestens 80% zum Bestehen. Wiederhole die Module und versuche es erneut!`;
+            }
+
+            // Scroll zum Feedback
+            feedback.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Zertifikat drucken
+        function printCertificate() {
+            const name = document.getElementById('studentName').value || 'Teilnehmer/in';
+            const score = document.getElementById('certificateScore').textContent;
+            const date = document.getElementById('certificateDate').textContent;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Zertifikat</title>
+                    <style>
+                        body {
+                            font-family: 'Georgia', serif;
+                            text-align: center;
+                            padding: 50px;
+                            background: linear-gradient(135deg, #fff8e1, #ffe082);
+                            min-height: 100vh;
+                        }
+                        .certificate {
+                            border: 8px double #d4af37;
+                            padding: 50px;
+                            max-width: 700px;
+                            margin: 0 auto;
+                            background: white;
+                            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                        }
+                        h1 { color: #b8860b; font-size: 2.5rem; }
+                        h2 { color: #333; font-size: 1.8rem; margin: 30px 0; }
+                        .medal { font-size: 5rem; margin: 20px 0; }
+                        .name { font-size: 2rem; color: #e91e63; font-weight: bold; margin: 20px 0; }
+                        p { font-size: 1.2rem; color: #555; }
+                    </style>
+                </head>
+                <body>
+                    <div class="certificate">
+                        <h1>Zertifikat</h1>
+                        <div class="medal">🏆</div>
+                        <p>Hiermit wird bestätigt, dass</p>
+                        <div class="name">${name}</div>
+                        <p>den Lernpfad</p>
+                        <h2>"Die Haut - Anatomie, Physiologie & Pathologie"</h2>
+                        <p>erfolgreich abgeschlossen hat.</p>
+                        <p><strong>${score}</strong></p>
+                        <p>${date}</p>
+                        <p style="margin-top: 40px;">11. Klasse Gesundheit - Berufskolleg</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Fortschritt zurücksetzen
+        function resetProgress() {
+            if (confirm('Möchtest du wirklich den gesamten Fortschritt zurücksetzen?')) {
+                localStorage.removeItem('hautLernpfad');
+                progress = { completedModules: [], totalScore: 0 };
+                document.querySelectorAll('.module-nav button').forEach(btn => {
+                    btn.classList.remove('completed');
+                });
+                updateProgress();
+                showModule(1);
+                alert('Fortschritt wurde zurückgesetzt!');
+            }
+        }
+
+        // ========== NEEDLE GAME ==========
+        let needleCanvas, needleCtx;
+        let needleGameRunning = false;
+        let needleGameTimer;
+        let needleScore = 0;
+        let needleTimeLeft = 30;
+        let needleCombo = 1;
+        let needleLastHitTime = 0;
+        let skinCells = [];
+        let needlePos = { x: 280, y: 175 };
+        let isClicking = false;
+
+        // Hautzellen-Klasse
+        class SkinCell {
+            constructor(canvas) {
+                this.canvas = canvas;
+                this.reset();
+                // Zufällige Startposition am Rand
+                const side = Math.floor(Math.random() * 4);
+                if (side === 0) { this.x = -20; this.y = Math.random() * canvas.height; }
+                else if (side === 1) { this.x = canvas.width + 20; this.y = Math.random() * canvas.height; }
+                else if (side === 2) { this.x = Math.random() * canvas.width; this.y = -20; }
+                else { this.x = Math.random() * canvas.width; this.y = canvas.height + 20; }
+            }
+
+            reset() {
+                this.size = 15 + Math.random() * 20;
+                this.speed = 1 + Math.random() * 2;
+                this.angle = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.1;
+                this.rotation = 0;
+                this.opacity = 0.7 + Math.random() * 0.3;
+                this.wobble = 0;
+                this.wobbleSpeed = 0.05 + Math.random() * 0.05;
+                // Verschiedene Rosatöne für Hautzellen
+                const hue = 350 + Math.random() * 20;
+                const sat = 60 + Math.random() * 30;
+                const light = 70 + Math.random() * 15;
+                this.color = `hsl(${hue}, ${sat}%, ${light}%)`;
+                this.borderColor = `hsl(${hue}, ${sat}%, ${light - 20}%)`;
+            }
+
+            update() {
+                this.wobble += this.wobbleSpeed;
+                const wobbleX = Math.sin(this.wobble) * 0.5;
+                const wobbleY = Math.cos(this.wobble * 1.3) * 0.5;
+
+                this.x += Math.cos(this.angle) * this.speed + wobbleX;
+                this.y += Math.sin(this.angle) * this.speed + wobbleY;
+                this.rotation += this.rotationSpeed;
+
+                // Richtung leicht ändern
+                this.angle += (Math.random() - 0.5) * 0.05;
+
+                // Am Rand abprallen
+                if (this.x < -50 || this.x > this.canvas.width + 50 ||
+                    this.y < -50 || this.y > this.canvas.height + 50) {
+                    // Zurück zur Mitte lenken
+                    const centerX = this.canvas.width / 2;
+                    const centerY = this.canvas.height / 2;
+                    this.angle = Math.atan2(centerY - this.y, centerX - this.x) + (Math.random() - 0.5);
+                }
+            }
+
+            draw(ctx) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+
+                // Hautzelle als unregelmäßige Form
+                ctx.beginPath();
+                const points = 8;
+                for (let i = 0; i < points; i++) {
+                    const angle = (i / points) * Math.PI * 2;
+                    const radius = this.size * (0.8 + Math.sin(angle * 3 + this.wobble) * 0.2);
+                    const px = Math.cos(angle) * radius;
+                    const py = Math.sin(angle) * radius;
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+
+                // Füllung mit Gradient
+                const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size);
+                gradient.addColorStop(0, this.color);
+                gradient.addColorStop(1, this.borderColor);
+                ctx.fillStyle = gradient;
+                ctx.fill();
+
+                // Rand
+                ctx.strokeStyle = this.borderColor;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Kern (Zellkern-Effekt)
+                ctx.beginPath();
+                ctx.arc(0, 0, this.size * 0.3, 0, Math.PI * 2);
+                ctx.fillStyle = this.borderColor;
+                ctx.globalAlpha = 0.5;
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            isHit(x, y) {
+                const dist = Math.sqrt((x - this.x) ** 2 + (y - this.y) ** 2);
+                return dist < this.size + 10;
+            }
+        }
+
+        function initNeedleGame() {
+            needleCanvas = document.getElementById('needleGameCanvas');
+            if (!needleCanvas) return;
+
+            needleCtx = needleCanvas.getContext('2d');
+
+            needleCanvas.addEventListener('mousemove', (e) => {
+                const rect = needleCanvas.getBoundingClientRect();
+                needlePos.x = e.clientX - rect.left;
+                needlePos.y = e.clientY - rect.top;
+            });
+
+            needleCanvas.addEventListener('mousedown', (e) => {
+                isClicking = true;
+                checkNeedleHit();
+            });
+
+            needleCanvas.addEventListener('mouseup', () => {
+                isClicking = false;
+            });
+
+            needleCanvas.addEventListener('mouseleave', () => {
+                isClicking = false;
+            });
+
+            // Touch-Support
+            needleCanvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                const rect = needleCanvas.getBoundingClientRect();
+                const touch = e.touches[0];
+                needlePos.x = touch.clientX - rect.left;
+                needlePos.y = touch.clientY - rect.top;
+            });
+
+            needleCanvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                const rect = needleCanvas.getBoundingClientRect();
+                const touch = e.touches[0];
+                needlePos.x = touch.clientX - rect.left;
+                needlePos.y = touch.clientY - rect.top;
+                isClicking = true;
+                checkNeedleHit();
+            });
+
+            needleCanvas.addEventListener('touchend', () => {
+                isClicking = false;
+            });
+
+            // Initial zeichnen
+            drawNeedleGame();
+        }
+
+        function startNeedleGame() {
+            needleScore = 0;
+            needleTimeLeft = 30;
+            needleCombo = 1;
+            skinCells = [];
+            needleGameRunning = true;
+
+            document.getElementById('needleGameOver').style.display = 'none';
+            document.getElementById('needleScore').textContent = '0';
+            document.getElementById('needleTime').textContent = '30';
+            document.getElementById('needleCombo').textContent = 'x1';
+
+            // Initiale Zellen spawnen
+            for (let i = 0; i < 8; i++) {
+                skinCells.push(new SkinCell(needleCanvas));
+            }
+
+            // Timer starten
+            needleGameTimer = setInterval(() => {
+                needleTimeLeft--;
+                document.getElementById('needleTime').textContent = needleTimeLeft;
+
+                if (needleTimeLeft <= 0) {
+                    endNeedleGame();
+                }
+
+                // Neue Zellen spawnen
+                if (skinCells.length < 12 && Math.random() < 0.3) {
+                    skinCells.push(new SkinCell(needleCanvas));
+                }
+            }, 1000);
+
+            // Animation starten
+            requestAnimationFrame(needleGameLoop);
+        }
+
+        function needleGameLoop() {
+            if (!needleGameRunning) return;
+
+            // Zellen aktualisieren
+            skinCells.forEach(cell => cell.update());
+
+            // Combo-Verfall
+            if (Date.now() - needleLastHitTime > 2000 && needleCombo > 1) {
+                needleCombo = Math.max(1, needleCombo - 1);
+                document.getElementById('needleCombo').textContent = 'x' + needleCombo;
+            }
+
+            drawNeedleGame();
+            requestAnimationFrame(needleGameLoop);
+        }
+
+        function drawNeedleGame() {
+            const ctx = needleCtx;
+            const canvas = needleCanvas;
+
+            // Hintergrund
+            ctx.fillStyle = 'linear-gradient(180deg, #ffe4e1, #ffd6cc)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Gradient-Hintergrund
+            const bgGradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bgGradient.addColorStop(0, '#ffe4e1');
+            bgGradient.addColorStop(1, '#ffd6cc');
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Hautstruktur-Muster im Hintergrund
+            ctx.strokeStyle = 'rgba(255,200,180,0.5)';
+            ctx.lineWidth = 1;
+            for (let i = 0; i < canvas.width; i += 30) {
+                for (let j = 0; j < canvas.height; j += 30) {
+                    ctx.beginPath();
+                    ctx.arc(i + Math.sin(j * 0.1) * 5, j, 8, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+            }
+
+            // Hautzellen zeichnen
+            skinCells.forEach(cell => cell.draw(ctx));
+
+            // Nadel zeichnen
+            drawNeedle(ctx, needlePos.x, needlePos.y, isClicking);
+
+            // Start-Text wenn nicht läuft
+            if (!needleGameRunning && needleTimeLeft === 30) {
+                ctx.fillStyle = 'rgba(0,0,0,0.5)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 24px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('Klicke auf "Spiel starten"', canvas.width / 2, canvas.height / 2);
+            }
+        }
+
+        function drawNeedle(ctx, x, y, clicking) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(clicking ? Math.PI / 4 + 0.2 : Math.PI / 4);
+
+            // Schatten
+            ctx.shadowColor = 'rgba(0,0,0,0.3)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetX = 3;
+            ctx.shadowOffsetY = 3;
+
+            // Nadelkörper (Griff)
+            const gradient = ctx.createLinearGradient(-5, -40, 5, -40);
+            gradient.addColorStop(0, '#e91e63');
+            gradient.addColorStop(0.5, '#f48fb1');
+            gradient.addColorStop(1, '#e91e63');
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(-6, -45, 12, 35, 3);
+            ctx.fill();
+
+            // Nadelspitze (Metall)
+            const metalGradient = ctx.createLinearGradient(-2, 0, 2, 0);
+            metalGradient.addColorStop(0, '#aaa');
+            metalGradient.addColorStop(0.5, '#fff');
+            metalGradient.addColorStop(1, '#aaa');
+            ctx.fillStyle = metalGradient;
+            ctx.beginPath();
+            ctx.moveTo(-2, -10);
+            ctx.lineTo(2, -10);
+            ctx.lineTo(0.5, 25);
+            ctx.lineTo(-0.5, 25);
+            ctx.closePath();
+            ctx.fill();
+
+            // Spitze
+            ctx.fillStyle = '#888';
+            ctx.beginPath();
+            ctx.moveTo(-0.5, 25);
+            ctx.lineTo(0.5, 25);
+            ctx.lineTo(0, 35);
+            ctx.closePath();
+            ctx.fill();
+
+            // Glanzeffekt auf Griff
+            ctx.fillStyle = 'rgba(255,255,255,0.3)';
+            ctx.beginPath();
+            ctx.roundRect(-4, -43, 4, 30, 2);
+            ctx.fill();
+
+            ctx.restore();
+
+            // Klick-Effekt
+            if (clicking) {
+                ctx.beginPath();
+                ctx.arc(x, y, 15, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(233, 30, 99, 0.5)';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+        }
+
+        function checkNeedleHit() {
+            if (!needleGameRunning) return;
+
+            let hit = false;
+            for (let i = skinCells.length - 1; i >= 0; i--) {
+                if (skinCells[i].isHit(needlePos.x, needlePos.y)) {
+                    // Treffer!
+                    skinCells.splice(i, 1);
+                    hit = true;
+
+                    // Combo erhöhen
+                    if (Date.now() - needleLastHitTime < 1500) {
+                        needleCombo = Math.min(needleCombo + 1, 10);
+                    } else {
+                        needleCombo = 1;
+                    }
+                    needleLastHitTime = Date.now();
+
+                    // Punkte
+                    const points = 10 * needleCombo;
+                    needleScore += points;
+
+                    // UI aktualisieren
+                    document.getElementById('needleScore').textContent = needleScore;
+                    document.getElementById('needleCombo').textContent = 'x' + needleCombo;
+
+                    // Hit-Effekt
+                    showHitEffect(needlePos.x, needlePos.y, points);
+
+                    // Neue Zelle spawnen
+                    setTimeout(() => {
+                        if (needleGameRunning && skinCells.length < 15) {
+                            skinCells.push(new SkinCell(needleCanvas));
+                        }
+                    }, 500);
+
+                    break;
+                }
+            }
+
+            // Fehlschuss - Combo zurücksetzen
+            if (!hit) {
+                needleCombo = 1;
+                document.getElementById('needleCombo').textContent = 'x1';
+            }
+        }
+
+        function showHitEffect(x, y, points) {
+            const container = document.querySelector('.needle-game-container');
+            const effect = document.createElement('div');
+            effect.className = 'hit-effect';
+            effect.textContent = '+' + points;
+            effect.style.left = x + 'px';
+            effect.style.top = y + 'px';
+            container.appendChild(effect);
+
+            setTimeout(() => effect.remove(), 500);
+        }
+
+        function endNeedleGame() {
+            needleGameRunning = false;
+            clearInterval(needleGameTimer);
+
+            document.getElementById('needleFinalScore').textContent = needleScore;
+            document.getElementById('needleGameOver').style.display = 'block';
+        }
+
+        // Needle Game initialisieren wenn DOM geladen
+        document.addEventListener('DOMContentLoaded', initNeedleGame);
+    </script>
+</body>
+</html>
